@@ -80,6 +80,8 @@ window.PRODUCTS = [
     type: "topping",
     description:
       "ท็อปปิ้งหวาน ๆ +5 บาท สำหรับแบบคลาสสิก และ +10 บาท สำหรับเมนูสไตล์ไทยและผลไม้",
+    // ภาพบนการ์ดหน้าแรก: ใช้ภาพที่ใหญ่พอ (312x479) ภาพท็อปปิ้งอื่นกว้างแค่ ~125px จะเบลอเมื่อขยาย
+    cardImage: CDN + "coconut-jelly.png?v=1787911534",
     images: [
       CDN + "topping_dessert_brownie.png?v=1787890222",
       CDN + "topping_dessert_mochi.png?v=1787890223",

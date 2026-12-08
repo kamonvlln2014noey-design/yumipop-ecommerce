@@ -157,7 +157,7 @@
     const from = p.variants.length > 1 ? "เริ่มต้น " : "";
     return `
       <a class="card" href="product.html?handle=${encodeURIComponent(p.handle)}">
-        <div class="thumb"><img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="lazy"></div>
+        <div class="thumb"><img src="${esc(p.cardImage || p.images[0])}" alt="${esc(p.title)}" loading="lazy"></div>
         <div class="body">
           <h3>${esc(p.title)}</h3>
           <div class="meta">${p.variants.length > 1 ? p.variants.length + " ตัวเลือก" : esc(p.variants[0].title)}</div>

@@ -104,8 +104,12 @@ section.block { padding: 48px 0; }
   transition: transform .2s;
 }
 .card:hover { transform: translateY(-4px); }
-.card .thumb { aspect-ratio: 1; background: var(--pink-soft); overflow: hidden; }
-.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* ภาพสินค้าเป็นโปสเตอร์แนวตั้ง (~1149x1369): ใช้กรอบ 4:5 และ contain เพื่อแสดงภาพครบ ไม่ครอปหรือยืด */
+.card .thumb {
+  aspect-ratio: 4 / 5; background: #fffaf7; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.card .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .card .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .card h3 { font-size: 1.1rem; }
 .card .price { color: var(--pink-dark); font-weight: 700; font-family: "Prompt", sans-serif; }
@@ -126,11 +130,11 @@ section.block { padding: 48px 0; }
 /* ---- Product page ---- */
 .product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px 0; }
 .gallery { position: sticky; top: 88px; align-self: start; }
-.gallery .main-img { border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); aspect-ratio: 1; object-fit: cover; width: 100%; }
+.gallery .main-img { border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); aspect-ratio: 1; object-fit: contain; width: 100%; }
 .thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .thumbs button { border: 2px solid transparent; border-radius: 12px; padding: 0; cursor: pointer; background: #fff; overflow: hidden; width: 64px; height: 64px; }
 .thumbs button.active { border-color: var(--pink); }
-.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .product h1 { font-size: 2rem; color: var(--choco); }
 .product .price-lg { font-size: 1.8rem; font-weight: 700; color: var(--pink-dark); font-family: "Prompt", sans-serif; margin: 6px 0 12px; }
 .product .desc { color: var(--muted); margin-bottom: 20px; }
