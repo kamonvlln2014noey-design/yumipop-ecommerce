@@ -19,6 +19,13 @@ window.COLLECTIONS = [
   { handle: "toppings", title: "ท็อปปิ้ง", icon: "🍓" },
 ];
 
+// หมวดท็อปปิ้ง: จับคู่กับรหัสส่วนที่ 3 ของ variant id (YP-TOP-DS-xxx, YP-TOP-TH-xxx, YP-TOP-FR-xxx)
+window.TOPPING_GROUPS = [
+  { code: "DS", title: "ขนม", icon: "🍫" },
+  { code: "TH", title: "ขนมไทย", icon: "🥥" },
+  { code: "FR", title: "ผลไม้", icon: "🍓" },
+];
+
 window.PRODUCTS = [
   {
     handle: "single-scoop",

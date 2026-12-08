@@ -26,6 +26,10 @@
   const minPrice = (p) => Math.min(...p.variants.map((v) => v.price));
   const flavors = () => findProduct("single-scoop").variants;
   const toppings = () => findProduct("topping").variants;
+  // แบ่งท็อปปิ้งตามหมวด (ขนม / ขนมไทย / ผลไม้) จากรหัส variant
+  const toppingGroups = (list = toppings()) =>
+    TOPPING_GROUPS.map((g) => ({ ...g, items: list.filter((t) => t.id.split("-")[2] === g.code) })).filter((g) => g.items.length);
+  const groupLabel = (g) => `<span class="opt-group">${g.icon} ${esc(g.title)}</span>`;
 
   function toast(msg) {
     let t = $(".toast");
@@ -213,7 +217,12 @@
     const addons = new Set();
 
     const flavorOpts = flavors().map((f) => `<option value="${f.id}">${esc(f.title)}</option>`).join("");
-    const toppingOpts = toppings().map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join("");
+    const toppingOpts = toppingGroups()
+      .map((g) => `<optgroup label="${esc(g.title)}">${g.items.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join("")}</optgroup>`)
+      .join("");
+    const variantBtn = (v) => `<button type="button" class="option" data-id="${v.id}" ${available(v.id) <= 0 ? "disabled" : ""}>
+                ${v.image ? `<img src="${esc(v.image)}" alt="">` : ""}${esc(v.title)} <small>${money(v.price)}</small></button>`;
+    const addonBtn = (t) => `<button type="button" class="option" data-id="${t.id}" aria-pressed="false" ${available(t.id) <= 0 ? "disabled" : ""}>${esc(t.title)} <small>+${money(t.price)}</small></button>`;
 
     root.innerHTML = `
       <div class="product">
@@ -231,8 +240,9 @@
           <div class="field">
             <span class="label">${p.type === "scoop" ? "เลือกรสชาติ" : "เลือกตัวเลือก"}</span>
             <div class="options" id="variants">
-              ${p.variants.map((v) => `<button type="button" class="option" data-id="${v.id}" ${available(v.id) <= 0 ? "disabled" : ""}>
-                ${v.image ? `<img src="${esc(v.image)}" alt="">` : ""}${esc(v.title)} <small>${money(v.price)}</small></button>`).join("")}
+              ${p.type === "topping"
+                ? toppingGroups(p.variants).map((g) => groupLabel(g) + g.items.map(variantBtn).join("")).join("")
+                : p.variants.map(variantBtn).join("")}
             </div>
           </div>` : ""}
 
@@ -250,7 +260,7 @@
           <div class="field">
             <span class="label">เพิ่มท็อปปิ้ง (ไม่บังคับ)</span>
             <div class="options" id="addons">
-              ${toppings().map((t) => `<button type="button" class="option" data-id="${t.id}" aria-pressed="false" ${available(t.id) <= 0 ? "disabled" : ""}>${esc(t.title)} <small>+${money(t.price)}</small></button>`).join("")}
+              ${toppingGroups().map((g) => groupLabel(g) + g.items.map(addonBtn).join("")).join("")}
             </div>
           </div>` : ""}
 
