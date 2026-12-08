@@ -19,6 +19,18 @@ window.COLLECTIONS = [
   { handle: "toppings", title: "ท็อปปิ้ง", icon: "🍓" },
 ];
 
+// แถบโปรโมชั่นหน้าแรก: แก้หรือเพิ่มรายการได้ที่นี่ (placeholder = ช่องว่างไว้ใส่โปรโมชั่นใหม่)
+window.PROMOS = [
+  { icon: "🚚", title: "ซื้อครบ ฿300 ส่งฟรี", text: "คิดจากยอดรวมในตะกร้า", href: "cart.html" },
+  { icon: "🎁", title: "Family Boxset 8 สกู๊ป", text: "เลือกได้ 8 รส พร้อมท็อปปิ้ง 8 อย่าง ฿312", href: "product.html?handle=family-boxset" },
+  { placeholder: true, icon: "✨", title: "โปรโมชั่นใหม่เร็ว ๆ นี้", text: "ติดตามได้ที่ LINE @yumipop" },
+];
+
+// ภาพรวมของแต่ละหมวดบนหน้าแรก
+window.COLLECTION_IMAGES = {
+  boxes: "https://cdn.shopify.com/s/files/1/0790/9657/8206/files/160690_0.jpg?v=1787979386",
+};
+
 // หมวดท็อปปิ้ง: จับคู่กับรหัสส่วนที่ 3 ของ variant id (YP-TOP-DS-xxx, YP-TOP-TH-xxx, YP-TOP-FR-xxx)
 window.TOPPING_GROUPS = [
   { code: "DS", title: "ขนม", icon: "🍫" },
@@ -87,8 +99,6 @@ window.PRODUCTS = [
     type: "topping",
     description:
       "ท็อปปิ้งหวาน ๆ +5 บาท สำหรับแบบคลาสสิก และ +10 บาท สำหรับเมนูสไตล์ไทยและผลไม้",
-    // ภาพบนการ์ดหน้าแรก: ใช้ภาพที่ใหญ่พอ (312x479) ภาพท็อปปิ้งอื่นกว้างแค่ ~125px จะเบลอเมื่อขยาย
-    cardImage: CDN + "coconut-jelly.png?v=1787911534",
     images: [
       CDN + "topping_dessert_brownie.png?v=1787890222",
       CDN + "topping_dessert_mochi.png?v=1787890223",

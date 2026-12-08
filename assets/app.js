@@ -156,51 +156,61 @@
   /* ---------- 5) Pages ---------- */
 
   // ----- Home -----
-  function productCard(p) {
-    const total = p.variants.reduce((s, v) => s + available(v.id), 0);
-    const from = p.variants.length > 1 ? "เริ่มต้น " : "";
-    return `
-      <a class="card" href="product.html?handle=${encodeURIComponent(p.handle)}">
-        <div class="thumb"><img src="${esc(p.cardImage || p.images[0])}" alt="${esc(p.title)}" loading="lazy"></div>
-        <div class="body">
-          <h3>${esc(p.title)}</h3>
-          <div class="meta">${p.variants.length > 1 ? p.variants.length + " ตัวเลือก" : esc(p.variants[0].title)}</div>
-          <div class="price">${from}${money(minPrice(p))}</div>
-          <div>${stockBadge(total)}</div>
-        </div>
-      </a>`;
-  }
+  // หน้าแรกแบ่งเป็น 3 หมวด: ไอศกรีมสกู๊ป / บ็อกซ์เซ็ต / ท็อปปิ้ง พร้อมแถบโปรโมชั่น
   function pageHome() {
-    $("#flavors").innerHTML = flavors()
-      .map(
-        (v) => `<a class="flavor" href="product.html?handle=single-scoop&variant=${encodeURIComponent(v.id)}">
-          <img src="${esc(v.image)}" alt="${esc(v.title)}" loading="lazy"><span>${esc(v.title)}</span></a>`
-      )
-      .join("");
+    const col = (h) => COLLECTIONS.find((c) => c.handle === h);
+    const head = (h, sub, link) =>
+      `<div><h2>${col(h).icon} ${esc(col(h).title)}</h2><p>${esc(sub)}</p></div>` +
+      (link ? `<a class="see-all" href="${link}">ดูรายละเอียด →</a>` : "");
+    const priceRange = (items) => {
+      const ps = items.map((i) => i.price);
+      const lo = Math.min(...ps), hi = Math.max(...ps);
+      return lo === hi ? "+" + money(lo) : `+${money(lo)}–${money(hi)}`;
+    };
 
-    const chips = $("#chips");
-    const grid = $("#grid");
-    const search = $("#search");
-    let current = params.get("c") || "all";
-    chips.innerHTML =
-      `<button class="chip" data-c="all">ทั้งหมด</button>` +
-      COLLECTIONS.map((c) => `<button class="chip" data-c="${c.handle}">${c.icon} ${esc(c.title)}</button>`).join("");
-    function draw() {
-      chips.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.c === current));
-      const q = search.value.trim().toLowerCase();
-      const list = PRODUCTS.filter(
-        (p) =>
-          (current === "all" || p.collection === current) &&
-          (!q || p.title.toLowerCase().includes(q) || p.variants.some((v) => v.title.toLowerCase().includes(q)))
-      );
-      grid.innerHTML = list.length ? list.map(productCard).join("") : `<p class="empty">ไม่พบสินค้าที่ค้นหา</p>`;
-    }
-    chips.addEventListener("click", (e) => {
-      const b = e.target.closest(".chip");
-      if (b) { current = b.dataset.c; draw(); }
-    });
-    search.addEventListener("input", draw);
-    draw();
+    $("#catnav").innerHTML = COLLECTIONS.map((c) => `<a class="chip" href="#${c.handle}">${c.icon} ${esc(c.title)}</a>`).join("");
+    $("#promos").innerHTML = PROMOS.map((p) => {
+      const inner = `<span class="ic" aria-hidden="true">${p.icon}</span><div><strong>${esc(p.title)}</strong><span>${esc(p.text)}</span></div>`;
+      return p.href && !p.placeholder
+        ? `<a class="promo" href="${esc(p.href)}">${inner}</a>`
+        : `<div class="promo${p.placeholder ? " placeholder" : ""}">${inner}</div>`;
+    }).join("");
+
+    // 🍨 ไอศกรีมสกู๊ป
+    const ss = findProduct("single-scoop");
+    $("#scoops-head").innerHTML = head("scoops", `${flavors().length} รสชาติ สกู๊ปละ ${money(minPrice(ss))}`, "product.html?handle=single-scoop");
+    $("#scoops-body").innerHTML = `
+      <div class="cat-intro">
+        <span class="price-tag">สกู๊ปละ ${money(minPrice(ss))}</span>
+        <h3>${esc(ss.title)}</h3>
+        <p>${esc(ss.description)}</p>
+        <a class="btn" href="product.html?handle=single-scoop">สั่ง Single Scoop</a>
+      </div>
+      <div class="flavors">${flavors().map((v) => `<a class="flavor" href="product.html?handle=single-scoop&variant=${encodeURIComponent(v.id)}">
+          <img src="${esc(v.image)}" alt="${esc(v.title)}" loading="lazy"><span>${esc(v.title)}</span></a>`).join("")}</div>`;
+
+    // 🎁 บ็อกซ์เซ็ต: ภาพรวมทั้ง 3 ไซซ์ + รายการให้กดเลือก
+    const boxes = PRODUCTS.filter((p) => p.collection === "boxes");
+    $("#boxes-head").innerHTML = head("boxes", "เลือกรสชาติและท็อปปิ้งได้เองทุกสกู๊ป");
+    $("#boxes-body").innerHTML = `
+      <img class="cat-overview" src="${esc(COLLECTION_IMAGES.boxes)}" alt="บ็อกซ์เซ็ต Mini, Party และ Family" loading="lazy">
+      <div class="box-list">${boxes.map((p) => `
+        <a class="box-row" href="product.html?handle=${encodeURIComponent(p.handle)}">
+          <img src="${esc(p.images[0])}" alt="" loading="lazy">
+          <div><h3>${esc(p.title)}</h3><div class="meta">${p.scoops} รสชาติ + ท็อปปิ้ง ${p.scoops} อย่าง</div>
+            <div>${stockBadge(p.variants.reduce((s, v) => s + available(v.id), 0))}</div></div>
+          <div class="price">${money(minPrice(p))}</div>
+        </a>`).join("")}</div>`;
+
+    // 🍓 ท็อปปิ้ง: แยก ขนม / ขนมไทย / ผลไม้
+    $("#toppings-head").innerHTML = head("toppings", "เพิ่มให้ Single Scoop หรือเลือกใส่บ็อกซ์เซ็ต", "product.html?handle=topping");
+    $("#toppings-body").innerHTML = toppingGroups().map((g) => `
+      <div class="top-group">
+        <h3>${g.icon} ${esc(g.title)} <small>${priceRange(g.items)}</small></h3>
+        <div class="top-items">${g.items.map((t) => `
+          <a class="top-item" href="product.html?handle=topping&variant=${encodeURIComponent(t.id)}">
+            <img src="${esc(t.image)}" alt="" loading="lazy"><span>${esc(t.title)}</span><small>${money(t.price)}</small></a>`).join("")}</div>
+      </div>`).join("");
   }
 
   // ----- Product -----
