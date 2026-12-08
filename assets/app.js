@@ -423,6 +423,42 @@
     draw();
   }
 
+  // ----- Supabase -----
+  const supabaseReady = () => !!(window.SUPABASE && SUPABASE.url && SUPABASE.anonKey);
+  const newToken = () =>
+    crypto.randomUUID ? crypto.randomUUID()
+      : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+          (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+  // แปลงรายการในตะกร้าเป็นรหัสสินค้า (sku) ให้ฟังก์ชัน place_order คิดราคาเองจากฐานข้อมูล
+  function toOrderItem(l) {
+    const idOf = (list, title) => (list.find((v) => v.title === title) || {}).id || title;
+    const item = { handle: l.handle, variantId: l.variantId, qty: l.qty };
+    if (l.options && l.options.flavors) item.flavors = l.options.flavors.map((t) => idOf(flavors(), t));
+    if (l.options && l.options.toppings) item.toppings = l.options.toppings.map((t) => idOf(toppings(), t));
+    if (l.addons && l.addons.length) item.addons = l.addons.map((a) => a.id);
+    return item;
+  }
+  async function placeOrderRemote(payload) {
+    const base = SUPABASE.url.replace(/\/+$/, "");
+    let res;
+    try {
+      res = await fetch(base + "/rest/v1/rpc/place_order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE.anonKey,
+          Authorization: "Bearer " + SUPABASE.anonKey,
+        },
+        body: JSON.stringify({ payload }),
+      });
+    } catch {
+      throw new Error("เชื่อมต่อฐานข้อมูลไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่");
+    }
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) throw new Error((data && data.message) || "เกิดข้อผิดพลาด (" + res.status + ")");
+    return data;
+  }
+
   // ----- Checkout -----
   function pageCheckout() {
     const cart = getCart();
@@ -446,8 +482,14 @@
     form.addEventListener("change", updateTotal);
     updateTotal();
 
-    form.addEventListener("submit", (e) => {
+    // รหัสนี้สร้างครั้งเดียวต่อการเปิดหน้า: กดสั่งซ้ำ ฐานข้อมูลจะคืนคำสั่งซื้อเดิม ไม่สร้างใหม่ (AC-03)
+    const checkoutToken = newToken();
+    const submitBtn = form.querySelector('[type="submit"]');
+    let sending = false;
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (sending) return;
       const err = $("#formErr");
       err.textContent = "";
       const name = form.name.value.trim();
@@ -459,8 +501,38 @@
       for (const l of cart) {
         if (inCart(l.variantId, cart) > available(l.variantId)) return (err.textContent = l.title + " สต็อกไม่พอ กรุณาแก้ไขตะกร้า");
       }
-      const ship = updateTotal();
-      const id = "YP" + Date.now().toString().slice(-8);
+      let ship = updateTotal();
+      let id = "YP" + Date.now().toString().slice(-8);
+      let total = sub + ship;
+
+      // บันทึกลง Supabase (ถ้าตั้งค่าไว้ใน assets/config.js)
+      if (supabaseReady()) {
+        sending = true;
+        submitBtn.disabled = true;
+        const label = submitBtn.textContent;
+        submitBtn.textContent = "กำลังบันทึกคำสั่งซื้อ...";
+        try {
+          const res = await placeOrderRemote({
+            checkout_token: checkoutToken,
+            delivery: form.delivery.value,
+            payment: form.payment.value,
+            note: form.note.value.trim(),
+            customer: { name, phone, address: form.address.value.trim() },
+            items: cart.map(toOrderItem),
+          });
+          id = res.order_number;
+          if (res.total != null) total = Number(res.total);
+          if (res.shipping != null) ship = Number(res.shipping);
+        } catch (ex) {
+          err.textContent = "บันทึกคำสั่งซื้อไม่สำเร็จ: " + ex.message;
+          return;
+        } finally {
+          sending = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = label;
+        }
+      }
+
       const order = {
         id,
         date: new Date().toISOString(),
@@ -475,7 +547,7 @@
         items: cart,
         subtotal: sub,
         shipping: ship,
-        total: sub + ship,
+        total,
         status: "new",
       };
       const orders = getOrders();
