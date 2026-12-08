@@ -180,6 +180,6 @@ const base = (o = {}) => ({ boxSetId: 1, flavors: [{ id: 4, quantity: 4 }], topp
   rec('TC-45', left === '0' && cust === '1', `ลบ YP-000002 แล้วแถวรสและท็อปปิงเหลือ ${left} แถว ลูกค้า id 2 ยังอยู่`);
 
   console.log('pageerrors', errs);
-  require('fs').writeFileSync('results.json', JSON.stringify(R, null, 1));
+  require('fs').writeFileSync(require('path').join(__dirname, 'results.json'), JSON.stringify(R, null, 1));
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
