@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>หลังร้าน | Yumi Pop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="admin">
+<main class="container" style="padding:40px 0">
+  <div class="section-head">
+    <div>
+      <h2>หลังร้าน: บริหารข้อมูลสินค้าและคำสั่งซื้อ</h2>
+      <p>ข้อมูลสินค้าตั้งต้นจาก Shopify อัปเดตเมื่อ <span id="updated"></span></p>
+    </div>
+  </div>
+  <div class="notice">ℹ️ เวอร์ชันสาธิต: คำสั่งซื้อเก็บในเบราว์เซอร์นี้ (localStorage) จึงเห็นเฉพาะคำสั่งซื้อที่ทดสอบจากเครื่องนี้</div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="section-head">
+    <h2 style="font-size:1.3rem">คำสั่งซื้อ</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn small ghost" id="exportCsv">ส่งออก CSV</button>
+      <button class="btn small ghost" id="clearOrders">ล้างข้อมูลทดสอบ</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table id="orderTable"></table></div>
+
+  <div class="section-head" style="margin-top:36px">
+    <h2 style="font-size:1.3rem">สต็อกสินค้า</h2>
+  </div>
+  <div class="table-wrap"><table id="stockTable"></table></div>
+</main>
+<script src="data/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

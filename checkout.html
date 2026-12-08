@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ชำระเงิน | Yumi Pop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="checkout">
+<main class="container" id="checkout">
+  <div class="cart-layout">
+    <form class="panel" id="checkoutForm" novalidate>
+      <h2 style="margin-bottom:16px">ข้อมูลการสั่งซื้อ</h2>
+
+      <div class="field">
+        <label for="name">ชื่อ-นามสกุล *</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+      </div>
+      <div class="field">
+        <label for="phone">เบอร์โทรศัพท์ *</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="08xxxxxxxx" maxlength="12" required>
+      </div>
+
+      <div class="field">
+        <span class="label">วิธีรับสินค้า</span>
+        <div class="radio-row">
+          <label><input type="radio" name="delivery" value="delivery" checked>จัดส่งถึงบ้าน</label>
+          <label><input type="radio" name="delivery" value="pickup">รับที่ร้าน (ฟรี)</label>
+        </div>
+      </div>
+      <div class="field" id="addressField">
+        <label for="address">ที่อยู่จัดส่ง *</label>
+        <textarea id="address" name="address" rows="3" maxlength="300" autocomplete="street-address"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label">วิธีชำระเงิน</span>
+        <div class="radio-row">
+          <label><input type="radio" name="payment" value="transfer" checked>โอนเงิน / พร้อมเพย์</label>
+          <label><input type="radio" name="payment" value="cod">เก็บเงินปลายทาง</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="note">หมายเหตุถึงร้าน</label>
+        <textarea id="note" name="note" rows="2" maxlength="200" placeholder="เช่น ขอช้อนเพิ่ม"></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="consent" required>
+        <span>ข้าพเจ้ายอมรับ <a href="policy.html#privacy" target="_blank">นโยบายความเป็นส่วนตัว</a> และ <a href="policy.html#terms" target="_blank">เงื่อนไขการสั่งซื้อ</a> และยินยอมให้ร้านใช้ข้อมูลเพื่อจัดส่งสินค้าเท่านั้น (ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562)</span>
+      </label>
+
+      <div class="notice">🔒 เว็บไซต์นี้ไม่เก็บข้อมูลบัตรเครดิต การชำระเงินทำผ่านการโอนหรือเก็บเงินปลายทางเท่านั้น</div>
+      <p class="error" id="formErr" role="alert"></p>
+      <button class="btn block" type="submit">ยืนยันคำสั่งซื้อ</button>
+    </form>
+
+    <div class="panel">
+      <h3 style="margin-bottom:8px">สรุปคำสั่งซื้อ</h3>
+      <div id="summary"></div>
+      <br><a href="cart.html">← แก้ไขตะกร้า</a>
+    </div>
+  </div>
+</main>
+<script src="data/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
