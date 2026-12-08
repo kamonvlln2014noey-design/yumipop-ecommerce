@@ -1,0 +1,227 @@
+[
+ {
+  "id": "TC-01",
+  "pass": true,
+  "actual": "หน้าสรุปแสดง Family Box Set (8 สกูป) ยอด 312 บาท"
+ },
+ {
+  "id": "TC-02",
+  "pass": true,
+  "actual": "ข้อความ \"เลือกได้สูงสุด 4 สกูปสำหรับ Mini Box Set\" จำนวน 4 ราคา 156 บาท"
+ },
+ {
+  "id": "TC-03",
+  "pass": true,
+  "actual": "คำสั่งซื้อเพิ่ม 1 ใบ (YP-000004)"
+ },
+ {
+  "id": "TC-04",
+  "pass": true,
+  "actual": "คำสั่งซื้อเพิ่ม 1 ใบ ทั้งสองแท็บได้ YP-000005 / YP-000005"
+ },
+ {
+  "id": "TC-05",
+  "pass": true,
+  "actual": "แสดง 3 ชุด: Mini Box Set 4 สกูป 156 บาท / Party Box Set 6 สกูป 234 บาท / Family Box Set 8 สกูป 312 บาท; ปุ่มถัดไปกดไม่ได้"
+ },
+ {
+  "id": "TC-06",
+  "pass": true,
+  "actual": "ตั้ง Party is_active = 0 แล้วเหลือ 2 ชุด"
+ },
+ {
+  "id": "TC-07",
+  "pass": true,
+  "actual": "เปลี่ยนจาก Family เป็น Party แล้วจำนวนที่เลือกเป็น 0"
+ },
+ {
+  "id": "TC-08",
+  "pass": true,
+  "actual": "เปิด flavors.php โดยยังไม่เลือกชุด ถูกพาไป boxset.php"
+ },
+ {
+  "id": "TC-09",
+  "pass": true,
+  "actual": "ข้อความ \"ยังเลือกไม่ครบ เลือกแล้ว 5 จาก 8 สกูป\" และยังอยู่หน้าเดิม"
+ },
+ {
+  "id": "TC-10",
+  "pass": true,
+  "actual": "เลือก Cookies & Cream ซ้ำ 8 สกูป แล้วไปหน้าท็อปปิงได้"
+ },
+ {
+  "id": "TC-11",
+  "pass": true,
+  "actual": "ปุ่มลดของรสที่เป็น 0 กดไม่ได้; แถบเต็มเปลี่ยนเป็นสีเขียว ใช่"
+ },
+ {
+  "id": "TC-12",
+  "pass": true,
+  "actual": "หมวดเรียงเป็น Fruit, Snack, Thai Dessert รวม 9 รายการ"
+ },
+ {
+  "id": "TC-13",
+  "pass": true,
+  "actual": "Family + คอร์นเฟลก + ข้าวเหนียวมูน ยอด 342 บาท"
+ },
+ {
+  "id": "TC-14",
+  "pass": true,
+  "actual": "กดเพิ่มข้าวเหนียวมูนต่อเนื่อง หยุดที่ 10"
+ },
+ {
+  "id": "TC-15",
+  "pass": true,
+  "actual": "ไปหน้าสรุปแล้วย้อนกลับ: คอร์นเฟลก 1, Cookies & Cream 8 ยังอยู่"
+ },
+ {
+  "id": "TC-16",
+  "pass": true,
+  "actual": "สกูปไม่ครบแล้วเปิด toppings.php ถูกพากลับ flavors.php"
+ },
+ {
+  "id": "TC-17",
+  "pass": true,
+  "actual": "ไม่เลือกท็อปปิง ยอดรวม 156 บาท"
+ },
+ {
+  "id": "TC-18",
+  "pass": true,
+  "actual": "ข้อความ \"กรุณากรอกชื่อและเบอร์โทรให้ครบ\" ไม่ส่งคำขอไปเซิร์ฟเวอร์ (0 ครั้ง)"
+ },
+ {
+  "id": "TC-19",
+  "pass": true,
+  "actual": "ข้อความ \"เบอร์โทรไม่ถูกต้อง\""
+ },
+ {
+  "id": "TC-20",
+  "pass": true,
+  "actual": "ไม่มี alert เด้ง หน้า Success แสดงเป็นข้อความ \"คุณ<script>alert(1)</script>\""
+ },
+ {
+  "id": "TC-21",
+  "pass": true,
+  "actual": "LocalStorage หลังสั่งสำเร็จ = null"
+ },
+ {
+  "id": "TC-22",
+  "pass": true,
+  "actual": "YP-000001 แสดงลูกค้า ณัฐชา ใจดี, Strawberry Yogurt × 4, Mango × 4 ยอด 342 บาท"
+ },
+ {
+  "id": "TC-23",
+  "pass": true,
+  "actual": "หน้าแสดง \"ไม่พบคำสั่งซื้อ\" พร้อมให้ตรวจเลขหรือติดต่อร้าน"
+ },
+ {
+  "id": "TC-24",
+  "pass": true,
+  "actual": "พิมพ์ yp-000002 ตัวเล็กที่หน้าแรก เปิด YP-000002 ยอด 171 บาท"
+ },
+ {
+  "id": "TC-25",
+  "pass": true,
+  "actual": "iPhone 13 ไม่มีหน้าล้นจอแนวนอน ชุดเรียงเป็นคอลัมน์เดียว"
+ },
+ {
+  "id": "TC-26",
+  "pass": true,
+  "actual": "GET ได้ 405 \"ต้องส่งด้วย POST\""
+ },
+ {
+  "id": "TC-27",
+  "pass": true,
+  "actual": "JSON เสีย ได้ 400 \"ข้อมูลที่ส่งมาไม่ถูกต้อง\""
+ },
+ {
+  "id": "TC-28",
+  "pass": true,
+  "actual": "token ผิดรูปแบบ ได้ 400 \"ข้อมูลตะกร้าไม่ถูกต้อง กรุณาเริ่มเลือกใหม่\""
+ },
+ {
+  "id": "TC-29",
+  "pass": true,
+  "actual": "Mini ส่ง 3 สกูป ได้ 422 \"ต้องเลือกรสชาติรวม 4 สกูปพอดี\""
+ },
+ {
+  "id": "TC-30",
+  "pass": true,
+  "actual": "รสซ้ำ ได้ 422 \"มีรสชาติซ้ำในรายการ\""
+ },
+ {
+  "id": "TC-31",
+  "pass": true,
+  "actual": "quantity 0→422, -1→422, 1.5→422, \"2\"→422 (สตริง \"2\" ถูกแปลงเป็นเลขแต่ผลรวมไม่ครบจึง 422)"
+ },
+ {
+  "id": "TC-32",
+  "pass": true,
+  "actual": "ชุดที่เลิกขาย ได้ 422 \"Box Set นี้ไม่มีขายแล้ว กรุณาเลือกใหม่\""
+ },
+ {
+  "id": "TC-33",
+  "pass": true,
+  "actual": "รสที่เลิกขาย ได้ 422 \"มีรสชาติที่หมดแล้ว กรุณาเลือกใหม่\""
+ },
+ {
+  "id": "TC-34",
+  "pass": true,
+  "actual": "ท็อปปิง id 99 ได้ 422 \"มีท็อปปิงที่หมดแล้ว กรุณาเลือกใหม่\"; ลูกค้า 5→5, คำสั่งซื้อ 6→6 (rollback)"
+ },
+ {
+  "id": "TC-35",
+  "pass": true,
+  "actual": "ส่งราคา 0–1 บาทมาด้วย แต่บันทึกราคาชุด / ท็อปปิงเป็น 312.00 / 20.00 (YP-000008)"
+ },
+ {
+  "id": "TC-36",
+  "pass": true,
+  "actual": "เบอร์ 081-234-5678 ใช้ลูกค้า id 1 เดิม ไม่สร้างแถวใหม่ (มี 1 แถว)"
+ },
+ {
+  "id": "TC-37",
+  "pass": true,
+  "actual": "ส่ง token เดิมสองครั้งได้ YP-000010 และ YP-000010"
+ },
+ {
+  "id": "TC-38",
+  "pass": true,
+  "actual": "บันทึกชื่อเป็นข้อความธรรมดา (YP-000011) ตารางยังอยู่ครบ 8 ตาราง"
+ },
+ {
+  "id": "TC-39",
+  "pass": true,
+  "actual": "ขึ้นราคา Family เป็น 999 และคอร์นเฟลกเป็น 99 แล้ว YP-000001 ยังแสดง 342 บาท"
+ },
+ {
+  "id": "TC-40",
+  "pass": true,
+  "actual": "เพิ่ม (order 1, Strawberry Yogurt) ซ้ำ: ERROR 1062 (23000) at line 1: Duplicate entry '1-3' for key "
+ },
+ {
+  "id": "TC-41",
+  "pass": true,
+  "actual": "quantity 0: ERROR 4025 (23000) at line 1: CONSTRAINT `chk_of_qty` failed for `yumi"
+ },
+ {
+  "id": "TC-42",
+  "pass": true,
+  "actual": "customer_id 999: ERROR 1452 (23000) at line 1: Cannot add or update a child r"
+ },
+ {
+  "id": "TC-43",
+  "pass": true,
+  "actual": "ลบ Mango ที่ถูกสั่งแล้ว: ERROR 1451 (23000) at line 1: Cannot delete or update a pare"
+ },
+ {
+  "id": "TC-44",
+  "pass": true,
+  "actual": "เบอร์ซ้ำ: ERROR 1062 (23000) at line 1: Duplicate entry '081-234-5678'"
+ },
+ {
+  "id": "TC-45",
+  "pass": true,
+  "actual": "ลบ YP-000002 แล้วแถวรสและท็อปปิงเหลือ 0 แถว ลูกค้า id 2 ยังอยู่"
+ }
+]

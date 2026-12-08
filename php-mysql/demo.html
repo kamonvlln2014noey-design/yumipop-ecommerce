@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yumi Pop</title>
+<meta name="claude:search" content="Yumi Pop เว็บสั่งกล่องไอศกรีมกรีกโยเกิร์ต เลือก Box Set เลือกรสชาติให้ครบจำนวนสกูป เติมท็อปปิง แล้วยืนยันคำสั่งซื้อและดูใบสรุป โทนชมพูพาสเทล ใช้ได้ทั้งมือถือและคอมพิวเตอร์ เป็นเว็บร้านค้าออนไลน์แบบสร้างกล่องเอง (custom box builder)">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ร้านไอศกรีมสดใส อ่านง่าย สั่งได้ในไม่กี่แตะ
+IDEA: กล่องไอศกรีมที่ค่อยๆ เติมสกูปจนเต็ม
+PICTURE: สกูปสามลูกบนถ้วยชมพู และแถบนับสกูป
+COLOUR and TYPE: ชมพู Yumi Pop บนครีม, Mitr + Sarabun
+LAYOUT: แถบขั้นตอนด้านบน แถบปุ่มติดล่างจอ
+*/
+:root {
+  color-scheme: light;
+  --pink: #ff6f9c;
+  --pink-dark: #e04f80;
+  --pink-soft: #ffe3ec;
+  --cream: #fff8f1;
+  --mint: #bfeee0;
+  --ink: #3a2430;
+  --muted: #8a7480;
+  --line: #f1dde4;
+  --ok: #1f9d6c;
+  --err: #d23c5a;
+  --radius: 18px;
+  --shadow: 0 6px 20px rgba(224, 79, 128, .10);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Sarabun', system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.55;
+}
+h1, h2, .brand, .btn, .price, .order-no { font-family: 'Mitr', 'Sarabun', sans-serif; font-weight: 500; }
+h1 { font-size: 1.8rem; margin: .4em 0 .2em; }
+h2 { font-size: 1.15rem; margin: 0 0 .6em; }
+a { color: var(--pink-dark); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { font-size: 1.35rem; text-decoration: none; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 18%, var(--pink) 20%); }
+.tagline { color: var(--muted); font-size: .9rem; }
+
+.steps { display: flex; gap: 6px; justify-content: center; padding: 14px 12px 0; flex-wrap: wrap; }
+.step { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: .9rem; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+.step b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); color: var(--ink); font-size: .8rem; }
+.step.current { color: var(--ink); border-color: var(--pink); }
+.step.current b { background: var(--pink); color: #fff; }
+.step.done b { background: var(--mint); }
+
+.container { max-width: 960px; margin: 0 auto; padding: 16px 20px 120px; }
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 20px; border-radius: 99px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 1rem; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--pink); }
+.btn-primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+.btn-primary:hover { background: var(--pink-dark); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-lg { padding: 14px 28px; font-size: 1.1rem; }
+.btn-block { width: 100%; }
+
+/* หน้าแรก */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; padding: 28px 0; }
+.hero h1 { font-size: 2.4rem; line-height: 1.25; }
+.eyebrow { color: var(--pink-dark); font-weight: 600; margin: 0; }
+.lead { font-size: 1.08rem; color: #5a4450; max-width: 34em; }
+.hero-art { position: relative; height: 260px; }
+.cup { position: absolute; left: 50%; bottom: 10px; width: 170px; height: 110px; transform: translateX(-50%); background: var(--pink); border-radius: 12px 12px 60px 60px; }
+.scoop { position: absolute; width: 96px; height: 96px; border-radius: 50%; bottom: 100px; }
+.s1 { left: calc(50% - 100px); background: #ffd36e; }
+.s2 { left: calc(50% - 48px); bottom: 140px; background: #c9b6ff; }
+.s3 { left: calc(50% + 4px); background: var(--mint); }
+.how-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.how-list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.how-list b { width: 28px; height: 28px; border-radius: 50%; background: var(--pink-soft); color: var(--pink-dark); display: grid; place-items: center; }
+.how-list small { color: var(--muted); }
+.track { margin-top: 20px; }
+.track-form { display: flex; gap: 10px; }
+.track-form input { flex: 1; }
+
+input {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px;
+  font: inherit; background: #fff; margin-top: 4px;
+}
+input:focus { outline: 2px solid var(--pink); border-color: transparent; }
+label { display: block; margin-bottom: 14px; font-weight: 600; }
+
+/* Box Set */
+.grid { display: grid; gap: 14px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.option { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font: inherit; color: inherit; text-align: center; padding: 22px 14px; transition: transform .1s; }
+.option:hover { transform: translateY(-2px); border-color: var(--pink); }
+.option.selected { border: 2px solid var(--pink); background: var(--pink-soft); }
+.option strong { font-family: 'Mitr', sans-serif; font-size: 1.15rem; }
+.price { color: var(--pink-dark); font-size: 1.3rem; }
+.cups { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 120px; min-height: 44px; margin-bottom: 6px; }
+.cups i { width: 18px; height: 18px; border-radius: 50%; background: var(--pink); opacity: .8; }
+
+/* แถวรสชาติและท็อปปิง */
+.list { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.row.picked { border-color: var(--pink); }
+.grow { flex: 1; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; }
+.f0 { background: #6b5a55; } .f1 { background: #a8c97f; } .f2 { background: #ff9fbf; } .f3 { background: #ffc94d; } .f4 { background: #8b5a3c; }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+.stepper .plus { background: var(--pink); border-color: var(--pink); color: #fff; }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper output { min-width: 22px; text-align: center; font-weight: 600; }
+.group { margin-top: 18px; }
+
+.counter { display: grid; gap: 6px; margin-bottom: 14px; }
+.meter { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--pink); transition: width .2s; }
+.counter.full .meter span { background: var(--ok); }
+
+/* แถบปุ่มด้านล่าง */
+.actionbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(20px, calc((100vw - 920px) / 2)); background: #fff; border-top: 1px solid var(--line);
+}
+.message { flex: 1; text-align: center; font-size: .95rem; }
+.message.error { color: var(--err); font-weight: 600; }
+
+/* สรุป */
+.two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+.items { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.items td { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.items .sub td { color: var(--muted); padding-left: 16px; font-size: .95rem; }
+.items .total td { font-weight: 700; font-size: 1.1rem; border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+.total-line { display: flex; justify-content: space-between; font-size: 1.15rem; }
+.total-line strong { color: var(--pink-dark); }
+.link { font-size: .95rem; }
+
+/* สำเร็จ */
+.receipt { max-width: 520px; margin: 12px auto; text-align: center; }
+.receipt .items { text-align: left; margin: 18px 0; }
+.check { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: var(--ok); color: #fff; font-size: 1.8rem; display: grid; place-items: center; }
+.order-no { font-size: 1.6rem; color: var(--pink-dark); margin: 0; letter-spacing: .04em; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-art { height: 200px; transform: scale(.8); }
+  .how-list { grid-template-columns: 1fr 1fr; }
+  .grid-3, .two-col { grid-template-columns: 1fr; }
+  .tagline { display: none; }
+  .actionbar .btn { padding: 10px 14px; }
+}
+
+.demo-note{background:#fff3c4;color:#5a4a10;text-align:center;font-size:.88rem;padding:7px 16px}
+.view[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-dot"></span>Yumi Pop</a>
+  <span class="tagline">Your Scoop, Your Style</span>
+</header>
+<div class="demo-note">เวอร์ชันเดโม: คำสั่งซื้อบันทึกไว้ในเบราว์เซอร์นี้แทนฐานข้อมูล MySQL</div>
+<nav class="steps" id="steps" aria-label="ขั้นตอนการสั่ง"></nav>
+<main class="container">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Healthy Greek Yogurt Ice Cream</p>
+      <h1>สร้างกล่องไอศกรีม<br>ในแบบของคุณ</h1>
+      <p class="lead">เลือก Box Set เลือกรสชาติให้ครบจำนวนสกูป เติมท็อปปิงผลไม้ ขนม หรือของหวานไทย แล้วยืนยันคำสั่งซื้อ</p>
+      <a class="btn btn-primary btn-lg" href="#boxset">เริ่มสร้างกล่อง</a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span class="scoop s1"></span><span class="scoop s2"></span><span class="scoop s3"></span><span class="cup"></span></div>
+  </div>
+  <h2>สั่งง่ายใน 4 ขั้น</h2>
+  <ol class="how-list">
+    <li><b>1</b><span>เลือก Box Set</span><small>4, 6 หรือ 8 สกูป</small></li>
+    <li><b>2</b><span>เลือกรสชาติ</span><small>5 รส เลือกซ้ำได้</small></li>
+    <li><b>3</b><span>เติมท็อปปิง</span><small>ผลไม้ ขนม ของหวานไทย</small></li>
+    <li><b>4</b><span>ตรวจและยืนยัน</span><small>รับเลขคำสั่งซื้อทันที</small></li>
+  </ol>
+  <div class="track card">
+    <h2>ติดตามคำสั่งซื้อ</h2>
+    <form class="track-form" id="trackForm">
+      <input id="trackInput" placeholder="เช่น YP-000001" aria-label="เลขคำสั่งซื้อ">
+      <button class="btn">ดูคำสั่งซื้อ</button>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-boxset" hidden>
+  <h1>เลือก Box Set</h1>
+  <p class="muted">ราคาชุดไม่รวมท็อปปิง สกูปละ 39 บาท</p>
+  <div class="grid grid-3" id="boxsets"></div>
+</section>
+
+<section class="view" id="v-flavors" hidden>
+  <h1>เลือกรสชาติ</h1>
+  <div class="counter card" id="counter">
+    <div><span class="muted">ชุด</span> <strong id="setName">-</strong></div>
+    <div><span class="muted">เลือกแล้ว</span> <strong id="picked">0</strong> / <strong id="max">0</strong> สกูป <span class="muted">(เหลือ <span id="left">0</span>)</span></div>
+    <div class="meter"><span id="bar"></span></div>
+  </div>
+  <div class="list" id="flavors"></div>
+</section>
+
+<section class="view" id="v-toppings" hidden>
+  <h1>เติมท็อปปิง</h1>
+  <p class="muted">ไม่บังคับ ใส่ให้ทั้งกล่อง ข้ามได้ถ้าไม่ต้องการ</p>
+  <div id="toppings"></div>
+</section>
+
+<section class="view" id="v-summary" hidden>
+  <h1>สรุปรายการ</h1>
+  <div class="two-col">
+    <div class="card">
+      <h2>กล่องของคุณ</h2>
+      <table class="items"><tbody id="sumItems"></tbody></table>
+      <p class="total-line">ยอดรวม <strong id="sumTotal">0 บาท</strong></p>
+      <a href="#boxset" class="link">แก้ไขกล่อง</a>
+    </div>
+    <div class="card">
+      <h2>ข้อมูลผู้สั่ง</h2>
+      <form id="confirmForm" novalidate>
+        <label>ชื่อ-นามสกุล <input id="customerName" maxlength="150" autocomplete="name"></label>
+        <label>เบอร์โทร <input id="phone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+        <p class="message error" id="sumMsg" role="alert"></p>
+        <button class="btn btn-primary btn-lg btn-block" id="confirm">Confirm สั่งซื้อ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-order" hidden></section>
+</main>
+
+<div class="actionbar" id="actionbar" hidden>
+  <a class="btn" id="back" href="#home">ย้อนกลับ</a>
+  <span class="message" id="msg" role="status"></span>
+  <button class="btn btn-primary" id="next">ถัดไป</button>
+</div>
+<footer class="footer">Yumi Pop · Healthy Greek Yogurt Ice Cream</footer>
+
+<script>
+{
+// ---------- ข้อมูลสินค้า (ตรงกับ yumi_pop.sql) ----------
+const BOX = [
+  { id: 1, name: 'Mini Box Set', scoopCount: 4, price: 156 },
+  { id: 2, name: 'Party Box Set', scoopCount: 6, price: 234 },
+  { id: 3, name: 'Family Box Set', scoopCount: 8, price: 312 },
+];
+const FLAVORS = [
+  { id: 1, name: 'Cookies & Cream' }, { id: 2, name: 'Pistachio' }, { id: 3, name: 'Strawberry Yogurt' },
+  { id: 4, name: 'Mango' }, { id: 5, name: 'Dubai Chocolate' },
+];
+const CATS = ['Fruit', 'Snack', 'Thai Dessert'];
+const TOPPINGS = [
+  { id: 1, cat: 0, name: 'สตรอว์เบอร์รี', price: 15 }, { id: 2, cat: 0, name: 'มะม่วง', price: 15 },
+  { id: 3, cat: 0, name: 'บลูเบอร์รี', price: 15 }, { id: 4, cat: 0, name: 'กีวี', price: 15 },
+  { id: 5, cat: 1, name: 'บราวนี่', price: 10 }, { id: 6, cat: 1, name: 'ช็อกโกแลตบอล', price: 10 },
+  { id: 7, cat: 1, name: 'คอร์นเฟลก', price: 10 },
+  { id: 8, cat: 2, name: 'โมจิ', price: 20 }, { id: 9, cat: 2, name: 'ข้าวเหนียวมูน', price: 20 },
+];
+const SEED = [
+  { number: 'YP-000001', date: '2026-11-20T13:15', name: 'ณัฐชา ใจดี', phone: '081-234-5678', box: 3, boxPrice: 312, flavors: [[3, 4], [4, 4]], toppings: [[7, 1, 10], [9, 1, 20]] },
+  { number: 'YP-000002', date: '2026-11-21T16:40', name: 'ปกรณ์ ศรีสุข', phone: '089-765-4321', box: 1, boxPrice: 156, flavors: [[1, 2], [2, 2]], toppings: [[1, 1, 15]] },
+  { number: 'YP-000003', date: '2026-11-25T11:05', name: 'ณัฐชา ใจดี', phone: '081-234-5678', box: 1, boxPrice: 156, flavors: [[4, 4]], toppings: [[9, 1, 20]] },
+];
+
+// ---------- ที่เก็บข้อมูล (ถ้าเบราว์เซอร์ไม่ให้ใช้ จะเก็บในหน่วยความจำแทน) ----------
+const mem = {};
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return mem[k] ?? null; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch {} },
+};
+const CART = 'yumipop_order', DB = 'yumipop_demo_orders';
+const empty = () => ({ boxSet: null, flavors: [], toppings: [] });
+const load = () => Object.assign(empty(), store.get(CART) || {});
+const save = (o) => store.set(CART, o);
+const orders = () => store.get(DB) || SEED;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const baht = (n) => Number(n).toLocaleString('th-TH') + ' บาท';
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const scoops = (o) => sum(o.flavors, (f) => f.quantity);
+const total = (o) => (o.boxSet ? o.boxSet.price : 0) + sum(o.toppings, (t) => t.price * t.quantity);
+const setQty = (list, item, q) => {
+  const i = list.findIndex((x) => x.id === item.id);
+  if (q <= 0) { if (i >= 0) list.splice(i, 1); return; }
+  if (i >= 0) list[i].quantity = q; else list.push({ ...item, quantity: q });
+};
+const say = (t, err = true) => { $('#msg').textContent = t; $('#msg').classList.toggle('error', err && !!t); };
+const go = (h) => { location.hash = h; };
+const stepper = (id, name) => `<div class="stepper"><button type="button" class="minus" data-id="${id}" aria-label="ลด ${esc(name)}">−</button><output id="q-${id}">0</output><button type="button" class="plus" data-id="${id}" aria-label="เพิ่ม ${esc(name)}">+</button></div>`;
+
+// ---------- วาดรายการครั้งเดียว ----------
+$('#boxsets').innerHTML = BOX.map((b) => `<button type="button" class="card option" data-id="${b.id}">
+  <span class="cups">${'<i></i>'.repeat(b.scoopCount)}</span><strong>${esc(b.name)}</strong>
+  <span class="muted">${b.scoopCount} สกูป</span><span class="price">${baht(b.price)}</span></button>`).join('');
+$('#flavors').innerHTML = FLAVORS.map((f, i) => `<div class="row card" id="f-${f.id}"><span class="swatch f${i % 5}"></span>
+  <strong class="grow">${esc(f.name)}</strong>${stepper('f' + f.id, f.name)}</div>`).join('');
+$('#toppings').innerHTML = CATS.map((c, ci) => `<section class="group"><h2>${c}</h2><div class="list">${TOPPINGS.filter((t) => t.cat === ci).map((t) =>
+  `<div class="row card" id="t-${t.id}"><strong class="grow">${esc(t.name)}</strong><span class="muted">+${baht(t.price)}</span>${stepper('t' + t.id, t.name)}</div>`).join('')}</div></section>`).join('');
+
+// ---------- แต่ละหน้า ----------
+const views = {
+  home: { render() {} },
+  boxset: {
+    step: 1, back: '#home', next: 'ถัดไป: เลือกรสชาติ',
+    render() {
+      const o = load();
+      document.querySelectorAll('#boxsets .option').forEach((b) => b.classList.toggle('selected', !!o.boxSet && +b.dataset.id === o.boxSet.id));
+      $('#next').disabled = !o.boxSet;
+    },
+    onNext() { if (load().boxSet) go('flavors'); },
+  },
+  flavors: {
+    step: 2, back: '#boxset', next: 'ถัดไป: ท็อปปิง', need: 'box',
+    render() {
+      const o = load(), max = o.boxSet.scoopCount, n = scoops(o);
+      $('#setName').textContent = `${o.boxSet.name} · ${baht(o.boxSet.price)}`;
+      $('#max').textContent = max; $('#picked').textContent = n; $('#left').textContent = max - n;
+      $('#bar').style.width = (n / max * 100) + '%';
+      $('#counter').classList.toggle('full', n === max);
+      FLAVORS.forEach((f) => {
+        const q = (o.flavors.find((x) => x.id === f.id) || {}).quantity || 0;
+        $('#q-f' + f.id).textContent = q; $('#f-' + f.id).classList.toggle('picked', q > 0);
+        $(`.minus[data-id="f${f.id}"]`).disabled = !q;
+      });
+    },
+    onNext() {
+      const o = load(), n = scoops(o);
+      if (n !== o.boxSet.scoopCount) return say(`ยังเลือกไม่ครบ เลือกแล้ว ${n} จาก ${o.boxSet.scoopCount} สกูป`);
+      go('toppings');
+    },
+  },
+  toppings: {
+    step: 3, back: '#flavors', next: 'ถัดไป: สรุปรายการ', need: 'full',
+    render() {
+      const o = load();
+      TOPPINGS.forEach((t) => {
+        const q = (o.toppings.find((x) => x.id === t.id) || {}).quantity || 0;
+        $('#q-t' + t.id).textContent = q; $('#t-' + t.id).classList.toggle('picked', q > 0);
+        $(`.minus[data-id="t${t.id}"]`).disabled = !q;
+      });
+      say('รวม ' + baht(total(o)), false);
+    },
+    onNext() { go('summary'); },
+  },
+  summary: {
+    step: 4, back: '#toppings', need: 'full',
+    render() {
+      const o = load();
+      const rows = [[`${o.boxSet.name} (${o.boxSet.scoopCount} สกูป)`, baht(o.boxSet.price), '']]
+        .concat(o.flavors.map((f) => [`${f.name} × ${f.quantity}`, '', 'sub']))
+        .concat(o.toppings.map((t) => [`${t.name} × ${t.quantity}`, baht(t.price * t.quantity), '']));
+      $('#sumItems').innerHTML = rows.map(([a, b, c]) => `<tr class="${c}"><td>${esc(a)}</td><td class="num">${b}</td></tr>`).join('');
+      $('#sumTotal').textContent = baht(total(o));
+      $('#sumMsg').textContent = '';
+      $('#confirm').disabled = false; $('#confirm').textContent = 'Confirm สั่งซื้อ';
+    },
+  },
+};
+
+function showOrder(number) {
+  const r = orders().find((x) => x.number === number.toUpperCase());
+  const v = $('#v-order');
+  if (!r) {
+    v.innerHTML = `<div class="card center"><h1>ไม่พบคำสั่งซื้อ</h1><p class="muted">ไม่พบเลข ${esc(number || '-')} กรุณาตรวจสอบเลขคำสั่งซื้อ หรือติดต่อร้าน</p><a class="btn btn-primary" href="#home">กลับหน้าแรก</a></div>`;
+    return;
+  }
+  const box = BOX.find((b) => b.id === r.box);
+  const tot = r.boxPrice + sum(r.toppings, (t) => t[1] * t[2]);
+  const d = new Date(r.date);
+  const when = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  v.innerHTML = `<div class="card receipt"><div class="check" aria-hidden="true">✓</div><h1>คำสั่งซื้อ</h1>
+    <p class="order-no">${esc(r.number)}</p><p class="muted">คุณ${esc(r.name)} · ${esc(when)}</p>
+    <table class="items">
+      <tr><td><strong>${esc(box.name)}</strong> (${box.scoopCount} สกูป)</td><td class="num">${baht(r.boxPrice)}</td></tr>
+      ${r.flavors.map(([id, q]) => `<tr class="sub"><td>${esc(FLAVORS.find((f) => f.id === id).name)} × ${q}</td><td></td></tr>`).join('')}
+      ${r.toppings.map(([id, q, p]) => `<tr><td>${esc(TOPPINGS.find((t) => t.id === id).name)} × ${q}</td><td class="num">${baht(q * p)}</td></tr>`).join('')}
+      <tr class="total"><td>ยอดรวม</td><td class="num">${baht(tot)}</td></tr>
+    </table><a class="btn btn-primary" href="#boxset">สั่งกล่องใหม่</a></div>`;
+}
+
+// ---------- เปลี่ยนหน้าตาม #hash ----------
+const STEPS = ['Box Set', 'รสชาติ', 'ท็อปปิง', 'สรุป'];
+function route() {
+  let name = location.hash.slice(1) || 'home';
+  const o = load();
+  if (name.startsWith('order-')) { /* หน้าคำสั่งซื้อ */ }
+  else if (!views[name]) name = 'home';
+  else if (views[name].need && !o.boxSet) return go('boxset');
+  else if (views[name].need === 'full' && scoops(o) !== o.boxSet.scoopCount) return go('flavors');
+
+  const isOrder = name.startsWith('order-');
+  document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== (isOrder ? 'v-order' : 'v-' + name); });
+  const view = views[name] || {};
+  $('#steps').innerHTML = view.step ? STEPS.map((s, i) => `<span class="step ${i + 1 < view.step ? 'done' : i + 1 === view.step ? 'current' : ''}"><b>${i + 1}</b>${s}</span>`).join('') : '';
+  $('#actionbar').hidden = !view.step || view.step === 4;
+  $('#back').href = view.back || '#home';
+  $('#next').textContent = view.next || '';
+  $('#next').disabled = false;
+  say('');
+  if (isOrder) showOrder(name.slice(6)); else view.render();
+  window.scrollTo(0, 0);
+}
+const current = () => views[location.hash.slice(1)];
+
+// ---------- ปุ่มต่างๆ ----------
+$('#next').addEventListener('click', () => current()?.onNext?.());
+$('#boxsets').addEventListener('click', (e) => {
+  const b = e.target.closest('.option'); if (!b) return;
+  const o = load(), box = BOX.find((x) => x.id === +b.dataset.id);
+  if (!o.boxSet || o.boxSet.id !== box.id) { o.boxSet = { ...box }; o.flavors = []; save(o); }
+  views.boxset.render();
+});
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.stepper button'); if (!btn) return;
+  const o = load(), kind = btn.dataset.id[0], id = +btn.dataset.id.slice(1), up = btn.classList.contains('plus');
+  if (kind === 'f') {
+    const f = FLAVORS.find((x) => x.id === id), q = (o.flavors.find((x) => x.id === id) || {}).quantity || 0;
+    if (up && scoops(o) >= o.boxSet.scoopCount) return say(`เลือกได้สูงสุด ${o.boxSet.scoopCount} สกูปสำหรับ ${o.boxSet.name}`);
+    setQty(o.flavors, f, q + (up ? 1 : -1)); save(o); say(''); views.flavors.render();
+  } else {
+    const t = TOPPINGS.find((x) => x.id === id), q = (o.toppings.find((x) => x.id === id) || {}).quantity || 0;
+    if (up && q >= 10) return;
+    setQty(o.toppings, { id: t.id, name: t.name, price: t.price }, q + (up ? 1 : -1)); save(o); views.toppings.render();
+  }
+});
+$('#trackForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = $('#trackInput').value.trim().toUpperCase();
+  if (v) go('order-' + v.replace(/[^A-Z0-9-]/g, ''));
+});
+let sending = false;
+$('#confirmForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (sending) return; // AC-03: กดซ้ำไม่บันทึกซ้ำ
+  const name = $('#customerName').value.trim(), phone = $('#phone').value.trim(), m = $('#sumMsg');
+  if (!name || !phone) { m.textContent = 'กรุณากรอกชื่อและเบอร์โทรให้ครบ'; return; }
+  if (!/^[0-9+\- ]{9,20}$/.test(phone)) { m.textContent = 'เบอร์โทรไม่ถูกต้อง'; return; }
+  const o = load();
+  if (scoops(o) !== o.boxSet.scoopCount) { m.textContent = `ต้องเลือกรสชาติรวม ${o.boxSet.scoopCount} สกูปพอดี`; return; }
+  sending = true; $('#confirm').disabled = true; $('#confirm').textContent = 'กำลังบันทึก…';
+  const list = orders();
+  const number = 'YP-' + String(list.length + 1).padStart(6, '0');
+  const now = new Date(), pad = (n) => String(n).padStart(2, '0');
+  list.push({
+    number, name, phone,
+    date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`,
+    box: o.boxSet.id, boxPrice: BOX.find((b) => b.id === o.boxSet.id).price,
+    flavors: o.flavors.map((f) => [f.id, f.quantity]),
+    toppings: o.toppings.map((t) => [t.id, t.quantity, TOPPINGS.find((x) => x.id === t.id).price]),
+  });
+  store.set(DB, list); store.del(CART);
+  setTimeout(() => { sending = false; go('order-' + number); }, 400);
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

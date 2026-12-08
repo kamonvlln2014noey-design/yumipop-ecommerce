@@ -1,0 +1,154 @@
+:root {
+  --pink: #ff6f9c;
+  --pink-dark: #e04f80;
+  --pink-soft: #ffe3ec;
+  --cream: #fff8f1;
+  --mint: #bfeee0;
+  --ink: #3a2430;
+  --muted: #8a7480;
+  --line: #f1dde4;
+  --ok: #1f9d6c;
+  --err: #d23c5a;
+  --radius: 18px;
+  --shadow: 0 6px 20px rgba(224, 79, 128, .10);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Sarabun', system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.55;
+}
+h1, h2, .brand, .btn, .price, .order-no { font-family: 'Mitr', 'Sarabun', sans-serif; font-weight: 500; }
+h1 { font-size: 1.8rem; margin: .4em 0 .2em; }
+h2 { font-size: 1.15rem; margin: 0 0 .6em; }
+a { color: var(--pink-dark); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { font-size: 1.35rem; text-decoration: none; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 18%, var(--pink) 20%); }
+.tagline { color: var(--muted); font-size: .9rem; }
+
+.steps { display: flex; gap: 6px; justify-content: center; padding: 14px 12px 0; flex-wrap: wrap; }
+.step { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: .9rem; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+.step b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); color: var(--ink); font-size: .8rem; }
+.step.current { color: var(--ink); border-color: var(--pink); }
+.step.current b { background: var(--pink); color: #fff; }
+.step.done b { background: var(--mint); }
+
+.container { max-width: 960px; margin: 0 auto; padding: 16px 20px 120px; }
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 20px; border-radius: 99px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 1rem; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--pink); }
+.btn-primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+.btn-primary:hover { background: var(--pink-dark); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-lg { padding: 14px 28px; font-size: 1.1rem; }
+.btn-block { width: 100%; }
+
+/* หน้าแรก */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; padding: 28px 0; }
+.hero h1 { font-size: 2.4rem; line-height: 1.25; }
+.eyebrow { color: var(--pink-dark); font-weight: 600; margin: 0; }
+.lead { font-size: 1.08rem; color: #5a4450; max-width: 34em; }
+.hero-art { position: relative; height: 260px; }
+.cup { position: absolute; left: 50%; bottom: 10px; width: 170px; height: 110px; transform: translateX(-50%); background: var(--pink); border-radius: 12px 12px 60px 60px; }
+.scoop { position: absolute; width: 96px; height: 96px; border-radius: 50%; bottom: 100px; }
+.s1 { left: calc(50% - 100px); background: #ffd36e; }
+.s2 { left: calc(50% - 48px); bottom: 140px; background: #c9b6ff; }
+.s3 { left: calc(50% + 4px); background: var(--mint); }
+.how-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.how-list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.how-list b { width: 28px; height: 28px; border-radius: 50%; background: var(--pink-soft); color: var(--pink-dark); display: grid; place-items: center; }
+.how-list small { color: var(--muted); }
+.track { margin-top: 20px; }
+.track-form { display: flex; gap: 10px; }
+.track-form input { flex: 1; }
+
+input {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px;
+  font: inherit; background: #fff; margin-top: 4px;
+}
+input:focus { outline: 2px solid var(--pink); border-color: transparent; }
+label { display: block; margin-bottom: 14px; font-weight: 600; }
+
+/* Box Set */
+.grid { display: grid; gap: 14px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.option { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font: inherit; color: inherit; text-align: center; padding: 22px 14px; transition: transform .1s; }
+.option:hover { transform: translateY(-2px); border-color: var(--pink); }
+.option.selected { border: 2px solid var(--pink); background: var(--pink-soft); }
+.option strong { font-family: 'Mitr', sans-serif; font-size: 1.15rem; }
+.price { color: var(--pink-dark); font-size: 1.3rem; }
+.cups { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 120px; min-height: 44px; margin-bottom: 6px; }
+.cups i { width: 18px; height: 18px; border-radius: 50%; background: var(--pink); opacity: .8; }
+
+/* แถวรสชาติและท็อปปิง */
+.list { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.row.picked { border-color: var(--pink); }
+.grow { flex: 1; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; }
+.f0 { background: #6b5a55; } .f1 { background: #a8c97f; } .f2 { background: #ff9fbf; } .f3 { background: #ffc94d; } .f4 { background: #8b5a3c; }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+.stepper .plus { background: var(--pink); border-color: var(--pink); color: #fff; }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper output { min-width: 22px; text-align: center; font-weight: 600; }
+.group { margin-top: 18px; }
+
+.counter { display: grid; gap: 6px; margin-bottom: 14px; }
+.meter { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--pink); transition: width .2s; }
+.counter.full .meter span { background: var(--ok); }
+
+/* แถบปุ่มด้านล่าง */
+.actionbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(20px, calc((100vw - 920px) / 2)); background: #fff; border-top: 1px solid var(--line);
+}
+.message { flex: 1; text-align: center; font-size: .95rem; }
+.message.error { color: var(--err); font-weight: 600; }
+
+/* สรุป */
+.two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+.items { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.items td { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.items .sub td { color: var(--muted); padding-left: 16px; font-size: .95rem; }
+.items .total td { font-weight: 700; font-size: 1.1rem; border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+.total-line { display: flex; justify-content: space-between; font-size: 1.15rem; }
+.total-line strong { color: var(--pink-dark); }
+.link { font-size: .95rem; }
+
+/* สำเร็จ */
+.receipt { max-width: 520px; margin: 12px auto; text-align: center; }
+.receipt .items { text-align: left; margin: 18px 0; }
+.check { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: var(--ok); color: #fff; font-size: 1.8rem; display: grid; place-items: center; }
+.order-no { font-size: 1.6rem; color: var(--pink-dark); margin: 0; letter-spacing: .04em; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-art { height: 200px; transform: scale(.8); }
+  .how-list { grid-template-columns: 1fr 1fr; }
+  .grid-3, .two-col { grid-template-columns: 1fr; }
+  .tagline { display: none; }
+  .actionbar .btn { padding: 10px 14px; }
+}
